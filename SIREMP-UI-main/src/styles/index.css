@@ -1,0 +1,589 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: #171717;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ===== SUSCRIPCIÓN ===== */
+
+.subscription-page {
+  min-height: 100vh;
+  background: #f3f3f3;
+  color: #111827;
+}
+
+.subscription-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 24px 72px;
+}
+
+.subscription-shell {
+  background: #ececec;
+  padding: 34px 34px 44px;
+}
+
+.subscription-hero {
+  max-width: 980px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+.subscription-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: #ead9dc;
+  color: #c8102e;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 18px;
+}
+
+.subscription-hero h1 {
+  margin: 0 0 18px;
+  font-size: 64px;
+  line-height: 1.05;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.subscription-hero p {
+  margin: 0 auto;
+  max-width: 1050px;
+  font-size: 28px;
+  line-height: 1.45;
+  color: #5f6b7a;
+}
+
+.subscription-layout {
+  display: block;
+}
+
+.subscription-main {
+  width: 100%;
+}
+
+.two-columns-only {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.subscription-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 34px;
+  align-items: stretch;
+}
+
+.integrated-card {
+  height: 100%;
+}
+
+.benefits-card {
+  min-height: 100%;
+  background: #f7f7f7;
+  border-left: 6px solid #c8102e;
+  border-radius: 10px;
+  padding: 46px 44px 40px;
+}
+
+.benefits-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 38px;
+  color: #c8102e;
+}
+
+.benefits-header h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  color: #000;
+  line-height: 1.2;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 34px;
+}
+
+.benefit-item svg {
+  flex-shrink: 0;
+  color: #d7192d;
+  margin-top: 2px;
+}
+
+.benefit-item h3 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 800;
+  color: #111827;
+}
+
+.benefit-item p {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #677286;
+}
+
+.register-card {
+  position: relative;
+  min-height: 100%;
+  background: #fcfcfc;
+  border: 1px solid #e2e5ea;
+  border-radius: 10px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+  padding: 40px 42px 40px;
+  overflow: hidden;
+}
+
+.register-card-deco {
+  position: absolute;
+  top: -38px;
+  right: -38px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: rgba(200, 16, 46, 0.08);
+}
+
+.register-form {
+  position: relative;
+  z-index: 1;
+}
+
+.form-group {
+  margin-bottom: 26px;
+}
+
+.form-group label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: #6b7280;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.form-group input,
+.custom-select select {
+  width: 100%;
+  padding: 4px 0 14px;
+  border: none;
+  border-bottom: 3px solid #e5e7eb;
+  background: transparent;
+  font-size: 22px;
+  color: #111827;
+  outline: none;
+}
+
+.form-group input::placeholder,
+.custom-select select {
+  color: #7a7a7a;
+}
+
+.custom-select {
+  position: relative;
+}
+
+.custom-select select {
+  appearance: none;
+  padding-right: 34px;
+  cursor: pointer;
+}
+
+.custom-select svg {
+  position: absolute;
+  right: 0;
+  top: 12px;
+  color: #111827;
+  pointer-events: none;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 42px 0 30px;
+  cursor: pointer;
+}
+
+.checkbox-row input {
+  display: none;
+}
+
+.checkbox-custom {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #8a8f98;
+  border-radius: 3px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.checkbox-text {
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: #6b7280;
+  text-transform: uppercase;
+}
+
+.register-btn {
+  width: 100%;
+  height: 78px;
+  border: none;
+  background: #000;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.register-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.96;
+}
+
+.register-btn-arrow {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.privacy-note {
+  max-width: 420px;
+  margin-top: 26px;
+  margin-left: 0;
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #f7f7f7;
+  border: 1px solid #dfe3e8;
+  border-radius: 10px;
+  color: #a1a9b7;
+}
+
+.privacy-note p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.subscription-sidebar {
+  display: none;
+}
+
+@media (max-width: 1400px) {
+  .subscription-hero h1 {
+    font-size: 54px;
+  }
+
+  .subscription-hero p {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .subscription-shell {
+    padding: 28px 24px 36px;
+  }
+
+  .subscription-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .two-columns-only {
+    max-width: 100%;
+  }
+
+  .benefits-card,
+  .register-card {
+    min-height: auto;
+  }
+
+  .privacy-note {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .subscription-container {
+    padding: 24px 16px 60px;
+  }
+
+  .subscription-shell {
+    padding: 24px 18px 28px;
+  }
+
+  .subscription-hero {
+    margin-bottom: 30px;
+  }
+
+  .subscription-badge {
+    font-size: 13px;
+    padding: 8px 16px;
+  }
+
+  .subscription-hero h1 {
+    font-size: 38px;
+  }
+
+  .subscription-hero p {
+    font-size: 18px;
+  }
+
+  .benefits-card,
+  .register-card {
+    padding: 28px 22px;
+  }
+
+  .benefits-header h2 {
+    font-size: 24px;
+  }
+
+  .benefit-item h3 {
+    font-size: 20px;
+  }
+
+  .benefit-item p,
+  .form-group input,
+  .custom-select select,
+  .checkbox-text {
+    font-size: 17px;
+  }
+
+  .register-btn {
+    height: 64px;
+    font-size: 15px;
+  }
+}
+
+/* ===== HEADER ===== */
+
+.site-header {
+  background: #c70024;
+  color: #ffffff;
+  padding: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.site-header__inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  min-height: auto;      
+  padding: 10px 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.site-header__left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+  flex: 1;
+}
+
+.site-header__escudos {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.site-header__escudos img {
+  display: block;
+  width: 230px;
+  height: auto;
+  object-fit: contain;
+}
+
+.site-header__divider {
+  width: 2px;
+  height: 94px;
+  background: rgba(255, 255, 255, 0.9);
+  flex-shrink: 0;
+}
+
+.site-header__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.site-header__titles h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 2.55rem;
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.site-header__titles p {
+  margin: 0;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.site-header__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  text-align: right;
+  flex-shrink: 0;
+  padding-left: 16px;
+}
+
+.site-header__right span {
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+@media (max-width: 1400px) {
+  .site-header__inner {
+    min-height: 138px;
+    padding: 20px 30px;
+  }
+
+  .site-header__escudos img {
+    width: 200px;
+  }
+
+  .site-header__divider {
+    height: 84px;
+  }
+
+  .site-header__titles h1 {
+    font-size: 2.2rem;
+  }
+
+  .site-header__titles p {
+    font-size: 0.9rem;
+  }
+
+  .site-header__right span {
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 1100px) {
+  .site-header__inner {
+    min-height: 126px;
+    padding: 18px 24px;
+    gap: 20px;
+  }
+
+  .site-header__left {
+    gap: 16px;
+  }
+
+  .site-header__escudos img {
+    width: 170px;
+  }
+
+  .site-header__divider {
+    height: 72px;
+  }
+
+  .site-header__titles h1 {
+    font-size: 1.85rem;
+  }
+
+  .site-header__titles p {
+    font-size: 0.82rem;
+  }
+
+  .site-header__right span {
+    font-size: 0.76rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .site-header__inner {
+    min-height: auto;
+    padding: 18px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .site-header__left {
+    width: 100%;
+  }
+
+  .site-header__right {
+    align-items: flex-start;
+    text-align: left;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header__left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .site-header__divider {
+    display: none;
+  }
+
+  .site-header__escudos img {
+    width: 145px;
+  }
+
+  .site-header__titles h1 {
+    font-size: 1.55rem;
+  }
+
+  .site-header__titles p {
+    font-size: 0.78rem;
+  }
+
+  .site-header__right span {
+    white-space: normal;
+  }
+}

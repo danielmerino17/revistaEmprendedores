@@ -1,0 +1,45 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+dist-ssr/
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# environment files
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# coverage
+coverage/
+
+# cache
+.cache/
+.temp/
+tmp/
+
+# vite
+.vite/
+
+# generated files
+*.tsbuildinfo
