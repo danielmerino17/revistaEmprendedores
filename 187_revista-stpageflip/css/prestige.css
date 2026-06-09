@@ -1,0 +1,648 @@
+/**
+ * ============================================================================
+ * EMPRENDEDORES — Prestige CSS (Mobile-First · Institucional · StPageFlip)
+ * ============================================================================
+ * PALETA:
+ *   - Toolbar y nav: rojo institucional, texto/botones BLANCOS
+ *   - Paneles (índice + búsqueda): fondo BLANCO, texto ROJO VINO
+ *   - Preloader: ROJO VINO PROFUNDO
+ *   - Acentos hover/active: combinaciones blanco↔vino
+ *
+ * MIGRACIÓN: Turn.js → StPageFlip (MIT License)
+ * ============================================================================
+ */
+
+:root {
+    --void:        #000;
+    --carbon:      #0a0a0a;
+    --stage-bg:    #1A1A1A;
+    --surface:     #262626;
+
+    /* ► PALETA INSTITUCIONAL EMPRENDEDORES */
+    --red:         #A10A0A;     /* rojo institucional principal (toolbar) */
+    --red-deep:    #570808;     /* rojo profundo (acentos) */
+    --red-lt:      #C71717;     /* rojo claro (hover destacado) */
+    --red-dim:     rgba(161,10,10,.30);
+    --red-soft:    rgba(199,23,23,.18);
+
+    /* ► VINO — para preloader y texto sobre fondos blancos */
+    --wine:        #4A0A0F;     /* vino profundo - preloader */
+    --wine-deep:   #2E0608;     /* vino casi negro - texto sobre blanco */
+    --wine-lt:     #6B0E16;     /* vino claro - hovers */
+
+    /* ► Acentos BLANCOS */
+    --w:           #ffffff;
+    --w90:         rgba(255,255,255,.90);
+    --w70:         rgba(255,255,255,.70);
+    --w50:         rgba(255,255,255,.50);
+    --w35:         rgba(255,255,255,.35);
+    --w20:         rgba(255,255,255,.20);
+    --w12:         rgba(255,255,255,.12);
+    --w06:         rgba(255,255,255,.06);
+
+    /* ► GRISES para bordes/separadores en paneles blancos */
+    --gray-line:   rgba(46,6,8,.10);
+    --gray-line-2: rgba(46,6,8,.18);
+    --gray-bg:     #FAF7F7;
+    --dim:         #888;
+
+    --fd:          'Cormorant Garamond','Georgia',serif;
+    --fu:          'Montserrat','Helvetica Neue',sans-serif;
+    --ease:        cubic-bezier(.22,1,.36,1);
+
+    --hdr-h:       50px;
+    --tb-h:        48px;
+}
+
+
+/* === 1. RESET + ANTI-COPIA === */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{height:100%;overflow:hidden;position:fixed;width:100%}
+body{
+    font-family:var(--fu);color:var(--w);background:var(--void);
+    width:100%;height:100%;overflow:hidden;position:fixed;top:0;left:0;
+    -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+    -webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none
+}
+#copy-shield{position:fixed;inset:0;z-index:50;pointer-events:none}
+.zoom-on #copy-shield{pointer-events:none}
+
+
+/* === 2. PRELOADER (vino profundo) === */
+#preloader{
+    position:fixed;z-index:9999;inset:0;
+    background:var(--wine);
+    display:flex;align-items:center;justify-content:center
+}
+.pl-center{text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.pl-diamond{width:8px;height:8px;background:var(--w);transform:rotate(45deg);margin-bottom:14px}
+.pl-sub{font-family:var(--fd);font-size:12px;font-style:italic;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.70)}
+.pl-title{font-family:var(--fd);font-size:32px;font-weight:700;letter-spacing:8px;text-transform:uppercase;color:var(--w);line-height:1.1;animation:pulse 2s ease-in-out infinite}
+.pl-ed{font-family:var(--fu);font-size:8px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:2px}
+.pl-bar{width:100px;height:1px;background:rgba(255,255,255,.18);margin-top:20px;overflow:hidden}
+.pl-bar__fill{display:block;width:0;height:100%;background:var(--w);animation:loadbar 2.5s var(--ease) forwards}
+
+
+/* === 3. ESCENARIO === */
+#stage{
+    position:absolute;top:var(--hdr-h);left:0;width:100%;
+    height:calc(100% - var(--hdr-h) - var(--tb-h));
+    overflow:hidden;
+    display:-webkit-box;display:-ms-flexbox;display:flex;
+    -webkit-box-align:center;-ms-flex-align:center;align-items:center;
+    -webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;
+    background:
+        url('../img/diseno/fondo_revista.jpg') center center / cover no-repeat;
+    background-color:var(--stage-bg)
+}
+#stage.zoom-on{
+    overflow:auto;-webkit-overflow-scrolling:touch;cursor:grab;
+    -webkit-box-align:start;-ms-flex-align:start;align-items:flex-start;
+    -webkit-box-pack:start;-ms-flex-pack:start;justify-content:flex-start
+}
+#stage.zoom-on:active{cursor:grabbing}
+
+
+/* === 4. ZOOM WRAPPER === */
+#zoom-wrap{
+    transition:transform .35s var(--ease), opacity .3s ease;
+    transform-origin:center center;
+    display:-webkit-box;display:-ms-flexbox;display:flex;
+    -webkit-box-align:center;-ms-flex-align:center;align-items:center;
+    -webkit-box-pack:center;-ms-flex-pack:center;justify-content:center
+}
+/* El zoom real lo aplica reader.js vía transform:scale() inline.
+   Estas clases solo quedan como respaldo / estado visual. */
+#zoom-wrap.is-zoomed-1,
+#zoom-wrap.is-zoomed-2{ /* nivel marcado dinámicamente por JS */ }
+
+
+/* ============================================================================
+   === 5. FLIPBOOK (StPageFlip) ===
+   ============================================================================
+   Estructura que genera StPageFlip:
+   - .stf__parent  (contenedor raíz del libro)
+   - .stf__wrapper (wrapper interno)
+   - .stf__block   (lienzo de páginas)
+   - .stf__item.--left / .--right (cada hoja posicionada)
+   ============================================================================ */
+
+/* #magazine y el bloque NO llevan fondo: así el "lado vacío" cuando la
+   portada va sola deja ver el fondo del sitio (no un rectángulo blanco). */
+#magazine{
+    background:transparent;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    transform:translateZ(0);-webkit-transform:translateZ(0)
+}
+
+.stf__parent{
+    position:relative;
+    display:block;
+    box-sizing:border-box;
+    margin:0 auto;
+    background:transparent;
+    transform:translateZ(0);
+    -webkit-transform:translateZ(0);
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden
+}
+
+.stf__wrapper{
+    position:relative;
+    box-sizing:border-box;
+    background:transparent
+}
+
+.stf__block{
+    background:transparent;
+    overflow:hidden;
+    position:relative
+}
+
+/* Cada hoja real (.stf__item) lleva la sombra de libro. Solo las que
+   contienen una página real se ven; el lado vacío queda transparente. */
+.stf__item{
+    box-shadow:0 8px 30px rgba(0,0,0,.45), 0 3px 10px rgba(0,0,0,.30)
+}
+
+/* Las páginas reales (.pg) llevan el fondo crema (combina con las imágenes
+   cuyo object-fit:contain puede dejar franjas). */
+.pg{
+    background:#fdfbf7;
+    overflow:hidden;
+    position:relative;
+    width:100%;
+    height:100%;
+    display:block
+}
+
+.pg-img{
+    width:100%;height:100%;
+    object-fit:contain;
+    object-position:center center;
+    display:block;
+    -webkit-user-select:none;user-select:none;-webkit-user-drag:none;
+    pointer-events:none;
+    image-rendering:-webkit-optimize-contrast;
+    transform:translateZ(0);-webkit-transform:translateZ(0);
+    backface-visibility:hidden;-webkit-backface-visibility:hidden
+}
+
+/* ── SOMBRA CENTRAL DEL LOMO (efecto libro real) ──────────────────────────
+   Se dibuja sobre cada hoja en su borde interior. En modo 2-páginas
+   (.--left tiene su lomo a la derecha; .--right a la izquierda).
+   Da el degradado oscuro del centro como en un libro impreso abierto. */
+.stf__item.--right .pg::before,
+.stf__item.--left  .pg::before{
+    content:'';
+    position:absolute;
+    top:0;
+    bottom:0;
+    width:38px;
+    pointer-events:none;
+    z-index:3
+}
+/* Página derecha → sombra en su borde IZQUIERDO (centro del libro) */
+.stf__item.--right .pg::before{
+    left:0;
+    background:linear-gradient(to right,
+        rgba(0,0,0,.28), rgba(0,0,0,.10) 45%, rgba(0,0,0,0) 100%)
+}
+/* Página izquierda → sombra en su borde DERECHO (centro del libro) */
+.stf__item.--left .pg::before{
+    right:0;
+    background:linear-gradient(to left,
+        rgba(0,0,0,.28), rgba(0,0,0,.10) 45%, rgba(0,0,0,0) 100%)
+}
+/* En modo retrato (1 página, móvil) NO hay lomo central.
+   StPageFlip aplica la clase --portrait al .stf__wrapper. */
+.stf__wrapper.--portrait .pg::before{
+    display:none
+}
+
+.pg--void{
+    display:flex;align-items:center;justify-content:center;
+    background:var(--surface);
+    color:var(--w50);
+    font-size:13px;text-align:center;padding:20px
+}
+.pg--void code{
+    background:var(--w06);padding:1px 5px;border-radius:3px;color:var(--w)
+}
+
+/* Sombra de flip que dibuja StPageFlip durante el volteo */
+.stf__outerShadow,
+.stf__innerShadow{
+    position:absolute;
+    top:0;
+    pointer-events:none
+}
+
+
+/* === 6. TOOLBAR (rojo institucional + botones blancos) === */
+#toolbar{
+    position:fixed;bottom:0;left:0;width:100%;height:var(--tb-h);z-index:800;
+    background: var(--red);
+    border-top:1px solid rgba(255,255,255,.10);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    display:flex;align-items:center;justify-content:center;
+    gap:5px;padding:0 4px;padding-bottom:env(safe-area-inset-bottom,0)
+}
+
+.bt{
+    display:inline-flex;align-items:center;justify-content:center;
+    background:none;border:none;color:var(--w);cursor:pointer;outline:none;
+    -webkit-tap-highlight-color:transparent;
+    transition:color .25s,opacity .25s,background .25s,border-color .25s,transform .15s;
+    text-decoration:none
+}
+
+/* Flechas (anterior/siguiente) — BLANCAS */
+.bt--nav{width:38px;height:38px;opacity:.65}
+.bt--nav:hover,.bt--nav:active{opacity:1}
+.bt-chevron{
+    display:block;width:10px;height:10px;
+    border-top:1.5px solid var(--w);
+    border-right:1.5px solid var(--w)
+}
+.bt-chevron--l{transform:rotate(-135deg);margin-left:3px}
+.bt-chevron--r{transform:rotate(45deg);margin-right:3px}
+
+/* Botones de acción — BLANCOS con hover/active invertido a fondo blanco */
+.bt--act{
+    padding:5px 7px;
+    border:1px solid rgba(255,255,255,.35);
+    color:var(--w);
+    background:transparent
+}
+.bt--act:hover,.bt--act:active{
+    border-color:var(--w);
+    background:rgba(255,255,255,.12);
+    color:var(--w)
+}
+.bt--act.is-active{
+    background:var(--w);
+    border-color:var(--w);
+    color:var(--red)
+}
+.bt--act.is-active-2{
+    background:var(--w);
+    border-color:var(--w);
+    color:var(--red-deep)
+}
+.bt--act.is-active .zoom-v,
+.bt--act.is-active-2 .zoom-v{display:none}
+.bt-svg{flex-shrink:0}
+
+.bt-counter{display:flex;align-items:baseline;gap:3px;padding:0 6px}
+.bt-counter__n{
+    font-family:var(--fd);font-size:17px;font-weight:700;
+    color:var(--w);
+    min-width:14px;text-align:center;
+    text-shadow:0 1px 2px rgba(0,0,0,.25)
+}
+.bt-counter__sep{font-family:var(--fu);font-size:10px;color:rgba(255,255,255,.55)}
+
+.bt--act.is-bookmarked #bk-path{fill:var(--w);stroke:var(--w)}
+
+
+/* === 7. OVERLAY === */
+.panel-overlay{
+    position:fixed;inset:0;z-index:1000;
+    background:rgba(0,0,0,.72);opacity:0;visibility:hidden;
+    transition:opacity .3s ease,visibility .3s ease
+}
+.panel-overlay.is-open{opacity:1;visibility:visible}
+
+
+/* ============================================================================
+   === 8. PANEL BÚSQUEDA — FONDO BLANCO · TEXTO VINO ===
+   ============================================================================ */
+.spanel{
+    position:fixed;z-index:1001;
+    top:var(--hdr-h);left:3%;right:3%;
+    max-height:70vh;
+    background:var(--w);
+    border:1px solid var(--gray-line-2);
+    display:flex;flex-direction:column;
+    opacity:0;visibility:hidden;transform:translateY(-20px);
+    transition:opacity .3s var(--ease),visibility .3s var(--ease),transform .3s var(--ease);
+    box-shadow:0 14px 44px rgba(74,10,15,.30), 0 4px 12px rgba(0,0,0,.18)
+}
+.spanel.is-open{opacity:1;visibility:visible;transform:translateY(0)}
+
+/* Cabecera del panel — franja ROJO principal */
+.spanel__head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:10px 14px;
+    background:var(--red);
+    border-bottom:2px solid var(--red-deep);
+    flex-shrink:0
+}
+.spanel__title{
+    font-family:var(--fu);font-size:11px;font-weight:700;
+    letter-spacing:2px;text-transform:uppercase;color:var(--w)
+}
+.spanel__close{
+    background:none;border:none;color:var(--w);font-size:22px;
+    cursor:pointer;padding:0 4px;line-height:1;opacity:.85;transition:opacity .2s
+}
+.spanel__close:hover{opacity:1}
+
+/* Body (input "Ir a página") sobre fondo blanco */
+.spanel__body{
+    padding:10px 14px;
+    background:var(--gray-bg);
+    border-bottom:1px solid var(--gray-line);
+    flex-shrink:0
+}
+.spanel__input-row{display:flex;align-items:center;gap:8px}
+.spanel__input{
+    width:80px;padding:6px 8px;
+    background:var(--w);
+    border:1.5px solid var(--gray-line-2);
+    color:var(--wine-deep);
+    font-family:var(--fd);font-size:18px;font-weight:700;
+    text-align:center;outline:none;-webkit-appearance:none;-moz-appearance:textfield;
+    -webkit-user-select:text;user-select:text;
+    transition:border-color .2s,box-shadow .2s
+}
+.spanel__input:focus{
+    border-color:var(--red);
+    box-shadow:0 0 0 2px rgba(161,10,10,.15)
+}
+.spanel__input::-webkit-inner-spin-button,
+.spanel__input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.spanel__input::placeholder{color:rgba(74,10,15,.40)}
+
+.spanel__go{
+    padding:6px 16px;
+    background:var(--red);border:none;color:var(--w);
+    font-family:var(--fu);font-size:9px;font-weight:700;letter-spacing:2px;
+    text-transform:uppercase;cursor:pointer;
+    transition:background .2s,transform .15s
+}
+.spanel__go:hover{background:var(--red-deep)}
+.spanel__go:active{transform:scale(.96)}
+
+/* Ocultar input row en móvil (<768px) */
+@media(max-width:767px){
+    .spanel__body{display:none}
+}
+
+/* Grid de miniaturas sobre fondo blanco */
+.spanel__grid-wrap{
+    overflow-y:auto;-webkit-overflow-scrolling:touch;
+    flex:1;min-height:0;background:var(--w)
+}
+.spanel__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:8px}
+.sp-thumb{
+    position:relative;background:var(--gray-bg);
+    border:2px solid var(--gray-line);
+    cursor:pointer;padding:0;overflow:hidden;aspect-ratio:.65;
+    transition:border-color .2s,transform .15s,box-shadow .2s
+}
+.sp-thumb:hover,.sp-thumb:focus{
+    border-color:var(--red);outline:none;
+    box-shadow:0 4px 12px rgba(161,10,10,.20)
+}
+.sp-thumb.is-current{
+    border-color:var(--wine-deep);
+    box-shadow:0 0 0 1px var(--wine-deep) inset
+}
+.sp-thumb__img{width:100%;height:100%;object-fit:cover;display:block}
+.sp-thumb__num{
+    position:absolute;bottom:0;left:0;right:0;
+    background:var(--red);color:var(--w);
+    font-family:var(--fd);font-size:11px;font-weight:700;
+    text-align:center;padding:2px 0
+}
+
+/* Indicador de marcador en miniatura — estrella ROJA sobre blanco */
+.sp-thumb__bk{
+    position:absolute;top:3px;right:3px;
+    font-size:13px;color:var(--red);
+    display:none;text-shadow:0 1px 2px rgba(255,255,255,.9);
+    pointer-events:none
+}
+.sp-thumb.is-bookmarked .sp-thumb__bk{display:block}
+
+
+/* ============================================================================
+   === 9. PANEL ÍNDICE — FONDO BLANCO · TEXTO VINO ===
+   ============================================================================ */
+.ipanel{
+    position:fixed;z-index:1001;top:var(--hdr-h);left:3%;right:3%;
+    max-height:75vh;
+    background:var(--w);
+    border:1px solid var(--gray-line-2);
+    display:flex;flex-direction:column;
+    opacity:0;visibility:hidden;transform:translateY(-20px);
+    transition:opacity .3s var(--ease),visibility .3s var(--ease),transform .3s var(--ease);
+    box-shadow:0 14px 44px rgba(74,10,15,.30), 0 4px 12px rgba(0,0,0,.18)
+}
+.ipanel.is-open{opacity:1;visibility:visible;transform:translateY(0)}
+
+/* Cabecera del índice — ROJO principal */
+.ipanel__head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 14px;
+    background:var(--red);
+    border-bottom:2px solid var(--red-deep);
+    flex-shrink:0
+}
+.ipanel__title{
+    font-family:var(--fu);font-size:11px;font-weight:700;
+    letter-spacing:2px;text-transform:uppercase;color:var(--w)
+}
+.ipanel__close{
+    background:none;border:none;color:var(--w);font-size:22px;
+    cursor:pointer;padding:0 4px;line-height:1;opacity:.85;transition:opacity .2s
+}
+.ipanel__close:hover{opacity:1}
+
+/* Lista sobre fondo blanco */
+.ipanel__list{
+    overflow-y:auto;-webkit-overflow-scrolling:touch;
+    flex:1;min-height:0;padding:4px 0;
+    background:var(--w)
+}
+.ipanel__item{
+    display:flex;align-items:center;gap:8px;
+    padding:11px 14px;
+    border-bottom:1px solid var(--gray-line);
+    transition:background .2s
+}
+.ipanel__item:last-child{border-bottom:none}
+.ipanel__item:hover{background:var(--gray-bg)}
+
+.ipanel__link{
+    flex:1;min-width:0;
+    display:flex;align-items:flex-start;gap:10px;
+    background:none;border:none;color:var(--wine-deep);
+    cursor:pointer;text-align:left;padding:0;
+    font-family:var(--fu)
+}
+.ipanel__link:hover .ipanel__sec-title{color:var(--red)}
+
+/* Número de capítulo — VINO OSCURO grande y elegante */
+.ipanel__num{
+    font-family:var(--fd);font-size:22px;font-weight:700;font-style:italic;
+    color:var(--red);
+    min-width:26px;text-align:center;flex-shrink:0;line-height:1.1;
+}
+.ipanel__text{display:flex;flex-direction:column;gap:2px;min-width:0}
+
+/* Título de sección — VINO casi negro */
+.ipanel__sec-title{
+    font-size:12px;font-weight:600;
+    color:var(--wine-deep);
+    line-height:1.4;transition:color .2s
+}
+/* Página — rojo institucional */
+.ipanel__sec-page{
+    font-size:9px;font-weight:700;
+    color:var(--red);
+    letter-spacing:1.5px;text-transform:uppercase
+}
+
+/* Botón descarga PDF — borde rojo, hover invertido */
+.ipanel__dl{
+    display:flex;align-items:center;gap:4px;flex-shrink:0;
+    padding:5px 10px;
+    background:var(--w);
+    border:1.5px solid var(--red);
+    color:var(--red);
+    font-family:var(--fu);font-size:8px;font-weight:700;
+    letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;
+    transition:border-color .25s,color .25s,background .25s
+}
+.ipanel__dl:hover{
+    background:var(--red);color:var(--w);text-decoration:none
+}
+.ipanel__dl:active{background:var(--wine-deep);color:var(--w);border-color:var(--wine-deep)}
+
+
+/* === 10. ZOOM TIP === */
+#zoom-tip{
+    position:fixed;top:calc(var(--hdr-h) + 8px);left:50%;
+    transform:translateX(-50%) translateY(-16px);z-index:850;
+    background:var(--wine-deep);
+    border:1px solid var(--w);
+    padding:6px 16px;text-align:center;
+    opacity:0;visibility:hidden;transition:all .35s ease;pointer-events:none
+}
+#zoom-tip.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+#zoom-tip span{display:block;font-family:var(--fu);font-size:9px;font-weight:700;letter-spacing:3px;color:var(--w)}
+#zoom-tip small{display:block;font-family:var(--fu);font-size:8px;color:rgba(255,255,255,.75);margin-top:1px}
+
+
+/* === 11. ANIMACIONES === */
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55;text-shadow:0 0 16px rgba(255,255,255,.45)}}
+@keyframes loadbar{0%{width:0}60%{width:70%}100%{width:100%}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.revealed{animation:fadeUp .6s var(--ease) both}
+
+
+/* === 12. RESPONSIVE === */
+@media(min-width:600px){
+    :root{--hdr-h:60px;--tb-h:52px}
+    .stf__item{box-shadow:0 12px 40px rgba(0,0,0,.40),0 5px 14px rgba(0,0,0,.28)}
+    #toolbar{gap:8px;padding:0 8px}
+    .bt--act{padding:6px 9px}
+    .bt-counter__n{font-size:19px}
+    .spanel,.ipanel{left:8%;right:8%}
+    .spanel__grid{grid-template-columns:repeat(5,1fr);gap:6px;padding:10px}
+    .ipanel__sec-title{font-size:13px}
+    .ipanel__dl{padding:5px 12px;font-size:9px}
+}
+@media(min-width:1024px){
+    :root{--hdr-h:74px;--tb-h:54px}
+    .stf__item{box-shadow:0 18px 55px rgba(0,0,0,.42),0 8px 20px rgba(0,0,0,.30)}
+    #toolbar{gap:14px}
+    .bt--nav{width:44px;height:44px}
+    .bt-chevron{width:12px;height:12px}
+    .bt--act{padding:7px 11px}
+    .bt-counter__n{font-size:22px}
+    .spanel,.ipanel{left:15%;right:15%;max-height:65vh}
+    .spanel__grid{grid-template-columns:repeat(6,1fr);gap:8px;padding:12px}
+    .ipanel__item{padding:12px 18px;gap:12px}
+    .ipanel__num{font-size:24px}
+    .ipanel__sec-title{font-size:14px}
+    .ipanel__dl{padding:6px 14px}
+}
+@media(min-width:1440px){
+    :root{--hdr-h:82px}
+    #toolbar{gap:20px}
+    .bt--act{padding:8px 13px}
+    .spanel,.ipanel{left:20%;right:20%}
+    .spanel__grid{grid-template-columns:repeat(8,1fr)}
+}
+
+/* === 13. UTILIDADES === */
+.bt--nav[aria-hidden="true"]{visibility:hidden;pointer-events:none}
+
+
+/* === 13b. MÓVIL PEQUEÑO (≤599px) — compactar UI para dar espacio al libro === */
+@media(max-width:599px){
+    :root{--hdr-h:46px;--tb-h:46px}
+    /* Header más compacto */
+    #hdr .hdr-title{font-size:11px;line-height:1.2}
+    #hdr .hdr-logo{max-height:26px}
+    /* Toolbar compacta pero táctil (mín 38px de área de toque) */
+    #toolbar{gap:3px;padding:0 3px}
+    .bt--nav{width:34px;height:34px}
+    .bt--act{padding:5px 6px}
+    .bt-counter{padding:0 3px}
+    .bt-counter__n{font-size:15px}
+    /* Paneles ocupan casi toda la pantalla en móvil */
+    .spanel,.ipanel{left:2%;right:2%;max-height:80vh}
+    .spanel__grid{grid-template-columns:repeat(3,1fr);gap:5px;padding:7px}
+    /* El item del índice se apila si hace falta */
+    .ipanel__item{padding:10px 12px}
+}
+
+/* Móvil muy estrecho (≤360px) */
+@media(max-width:360px){
+    #hdr .hdr-title{font-size:10px}
+    .spanel__grid{grid-template-columns:repeat(2,1fr)}
+    .bt--nav{width:30px;height:30px}
+}
+
+
+/* ============================================================================
+   === 14. TRANSICIONES SUAVES (StPageFlip) ===
+   ============================================================================
+   StPageFlip maneja internamente la animación de flip (CSS transforms 3D).
+   El crossfade del cambio portrait/landscape se hace sobre #zoom-wrap.
+   ============================================================================ */
+#magazine {
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    margin: 0 auto;
+}
+
+/* Crossfade durante recreación por resize/rotación (sobre el padre estable) */
+#zoom-wrap.is-swapping {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+}
+#zoom-wrap {
+    transition: opacity .3s ease;
+}
+
+/* StPageFlip - estilos para el wrapper interno y sombras de flip */
+.stf__parent canvas{
+    pointer-events:none
+}
+
+/* Ocultar la flecha de "fold corner" en pantallas táctiles para evitar
+   conflictos con el swipe nativo */
+@media (pointer: coarse) {
+    .stf__parent .stf__cornerSquare{
+        display:none
+    }
+}

@@ -1,0 +1,167 @@
+/**
+ * ============================================================================
+ * EMPRENDEDORES — Header CSS (Institucional · Editorial Italic)
+ * ============================================================================
+ * Paleta: Rojo institucional · Blanco · Acentos sutiles
+ * Tipografía título: Playfair Display (italic, bold) — estilo editorial revista
+ * Tipografía body:  Montserrat
+ * Fondo: img/diseno/header-bg.jpg (franjas diagonales rojas, 3152×192)
+ *
+ * El contenedor se ajusta proporcionalmente a la imagen (cover) con altura
+ * suficiente para alojar logos y título sin recortes visibles.
+ * ============================================================================
+ */
+
+#hdr {
+    --hdr-red:        #A10A0A;
+    --hdr-red-deep:   #6B0606;
+    --hdr-w:          #FFFFFF;
+    --hdr-w-soft:     rgba(255,255,255,.85);
+    --hdr-shadow:     rgba(0,0,0,.30);
+    --fd:             'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+    --fu:             'Montserrat', sans-serif;
+    --ease:           cubic-bezier(.4,0,.2,1);
+}
+
+#hdr {
+    position: relative;
+    z-index: 900;
+    width: 100%;
+    background-image: url('../img/diseno/header-bg.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-color: var(--hdr-red);
+    box-shadow: 0 2px 18px var(--hdr-shadow);
+    -webkit-user-select: none;
+       -moz-user-select: none;
+            user-select: none;
+}
+
+/* Acento blanco inferior sutil para separación */
+#hdr::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.40), transparent);
+    opacity: .9;
+}
+
+.hdr-inner {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+       -ms-flex-align: center;
+          align-items: center;
+    padding: 6px 14px;
+    min-height: 50px;
+}
+
+.hdr-left {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+       -ms-flex-align: center;
+          align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+/* Contenedor de los 3 logos */
+.hdr-logos {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+       -ms-flex-align: center;
+          align-items: center;
+    gap: 8px;
+    -ms-flex-negative: 0;
+        flex-shrink: 0;
+}
+
+/* Cada logo individual */
+.hdr-logo {
+    height: 36px;
+    width: auto;
+    -o-object-fit: contain;
+       object-fit: contain;
+    display: block;
+    -ms-flex-negative: 0;
+        flex-shrink: 0;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,.30));
+}
+
+/* Ajustes individuales por logo (proporciones distintas) */
+.hdr-logo--unam { height: 36px; }
+.hdr-logo--fca  { height: 32px; }
+.hdr-logo--emp  { height: 28px; }
+
+/* ► TÍTULO — Tipografía editorial italic, estilo revista Emprendedores
+   Playfair Display Italic 700 — más cercana a la imagen referencia */
+.hdr-title {
+    font-family: var(--fd);
+    font-size: 14px;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--hdr-w);
+    letter-spacing: .005em;
+    line-height: 1.12;
+    padding-left: 12px;
+    margin-left: 4px;
+    border-left: 1px solid rgba(255,255,255,.40);
+    text-shadow: 0 1px 3px rgba(0,0,0,.45);
+}
+
+/* Tablet (>=600px) */
+@media (min-width: 600px) {
+    .hdr-inner { padding: 8px 22px; min-height: 60px; }
+    .hdr-left  { gap: 16px; }
+    .hdr-logos { gap: 12px; }
+
+    .hdr-logo--unam { height: 50px; }
+    .hdr-logo--fca  { height: 44px; }
+    .hdr-logo--emp  { height: 38px; }
+
+    .hdr-title {
+        font-size: 19px;
+        padding-left: 18px;
+        margin-left: 6px;
+        letter-spacing: .008em;
+    }
+}
+
+/* Desktop (>=1024px) */
+@media (min-width: 1024px) {
+    .hdr-inner {
+        padding: 10px 32px;
+        min-height: 74px;
+        max-width: 1600px;
+        margin: 0 auto;
+    }
+    .hdr-left  { gap: 22px; }
+    .hdr-logos { gap: 16px; }
+
+    .hdr-logo--unam { height: 60px; }
+    .hdr-logo--fca  { height: 54px; }
+    .hdr-logo--emp  { height: 46px; }
+
+    .hdr-title {
+        font-size: 23px;
+        padding-left: 22px;
+        margin-left: 8px;
+        letter-spacing: .01em;
+        line-height: 1.15;
+    }
+}
+
+@media (min-width: 1440px) {
+    .hdr-inner { min-height: 82px; }
+    .hdr-logo--unam { height: 68px; }
+    .hdr-logo--fca  { height: 60px; }
+    .hdr-logo--emp  { height: 50px; }
+    .hdr-title      { font-size: 25px; }
+}
